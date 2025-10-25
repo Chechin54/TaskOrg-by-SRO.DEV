@@ -1,0 +1,69 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Tareas Pendientes
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Tareas Pendientes</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <!-- Contador de tareas -->
+    <ion-card class="counter-card">
+      <ion-card-content>
+        <div class="counter-content">
+          <ion-icon name="list"></ion-icon>
+          <div class="counter-text">
+            <h2>{{ pendingTasks.length }}</h2>
+            <p>{{ pendingTasks.length === 1 ? 'Tarea pendiente' : 'Tareas pendientes' }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Lista de tareas pendientes -->
+    <div *ngIf="pendingTasks.length === 0" class="empty-state">
+      <ion-icon name="checkmark-done-circle"></ion-icon>
+      <h3>¡No tienes tareas pendientes!</h3>
+      <p>Todas tus tareas están completadas. Ve al Tab 1 para agregar una nueva tarea.</p>
+    </div>
+
+    <ion-card *ngFor="let task of pendingTasks" class="task-card">
+      <ion-card-header>
+        <ion-card-title>{{ task.title }}</ion-card-title>
+        <ion-card-subtitle>
+          Creada: {{ task.createdAt | date:'dd/MM/yyyy HH:mm' }}
+        </ion-card-subtitle>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <p *ngIf="task.description" class="description">{{ task.description }}</p>
+        <p *ngIf="!task.description" class="no-description">Sin descripción</p>
+        
+        <div class="task-actions">
+          <ion-button 
+            (click)="completeTask(task.id)"
+            color="success"
+            fill="solid">
+            <ion-icon name="checkmark" slot="start"></ion-icon>
+            Completada
+          </ion-button>
+          
+          <ion-button 
+            (click)="deleteTask(task.id)"
+            color="danger"
+            fill="outline">
+            <ion-icon name="trash" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

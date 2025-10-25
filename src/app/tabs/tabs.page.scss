@@ -1,0 +1,24 @@
+.developer-credit {
+  position: fixed;
+  bottom: 65px; // Justo encima de la tab bar
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  text-align: center;
+  padding: 8px 0;
+  background: var(--ion-color-light);
+  border-top: 1px solid var(--ion-color-light-shade);
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+  
+  p {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ion-color-medium);
+    letter-spacing: 0.5px;
+  }
+}
+
+ion-tab-bar {
+  padding-top: 0;
+}

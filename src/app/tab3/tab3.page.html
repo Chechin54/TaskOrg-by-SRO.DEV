@@ -1,0 +1,75 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Tareas Completadas
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Tareas Completadas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <!-- Contador de tareas completadas -->
+    <ion-card class="counter-card">
+      <ion-card-content>
+        <div class="counter-content">
+          <ion-icon name="checkmark-done-circle"></ion-icon>
+          <div class="counter-text">
+            <h2>{{ completedTasks.length }}</h2>
+            <p>{{ completedTasks.length === 1 ? 'Tarea completada' : 'Tareas completadas' }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Lista de tareas completadas -->
+    <div *ngIf="completedTasks.length === 0" class="empty-state">
+      <ion-icon name="time"></ion-icon>
+      <h3>No hay tareas completadas aún</h3>
+      <p>Las tareas que marques como completadas en el Tab 2 aparecerán aquí.</p>
+    </div>
+
+    <ion-card *ngFor="let task of completedTasks" class="task-card completed">
+      <ion-card-header>
+        <ion-card-title class="completed-title">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          {{ task.title }}
+        </ion-card-title>
+        <ion-card-subtitle>
+          <div class="dates">
+            <div>Creada: {{ task.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+            <div *ngIf="task.completedAt">Completada: {{ task.completedAt | date:'dd/MM/yyyy HH:mm' }}</div>
+          </div>
+        </ion-card-subtitle>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <p *ngIf="task.description" class="description">{{ task.description }}</p>
+        <p *ngIf="!task.description" class="no-description">Sin descripción</p>
+        
+        <div class="task-actions">
+          <ion-button 
+            (click)="markAsPending(task.id)"
+            color="warning"
+            fill="outline">
+            <ion-icon name="refresh" slot="start"></ion-icon>
+            Marcar Pendiente
+          </ion-button>
+          
+          <ion-button 
+            (click)="deleteTask(task.id)"
+            color="danger"
+            fill="outline">
+            <ion-icon name="trash" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

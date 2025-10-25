@@ -1,0 +1,92 @@
+.container {
+  padding: 16px;
+}
+
+.counter-card {
+  margin-bottom: 20px;
+}
+
+.counter-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  
+  ion-icon {
+    font-size: 2.5em;
+    color: var(--ion-color-primary);
+  }
+  
+  .counter-text {
+    h2 {
+      margin: 0;
+      font-size: 2em;
+      font-weight: bold;
+      color: var(--ion-color-primary);
+    }
+    
+    p {
+      margin: 4px 0 0 0;
+      color: var(--ion-color-medium);
+    }
+  }
+}
+
+.task-card {
+  margin-bottom: 16px;
+  border-left: 4px solid var(--ion-color-warning);
+}
+
+.description {
+  margin: 12px 0;
+  color: var(--ion-color-dark);
+  line-height: 1.4;
+}
+
+.no-description {
+  margin: 12px 0;
+  color: var(--ion-color-medium);
+  font-style: italic;
+}
+
+.task-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  
+  ion-button {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  
+  ion-icon {
+    font-size: 4em;
+    color: var(--ion-color-success);
+    margin-bottom: 16px;
+  }
+  
+  h3 {
+    color: var(--ion-color-dark);
+    margin-bottom: 8px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 576px) {
+  .task-actions {
+    flex-direction: column;
+    
+    ion-button {
+      flex: none;
+    }
+  }
+}
